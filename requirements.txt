@@ -1,0 +1,6 @@
+# Runtime dependencies
+torch>=2.0
+matplotlib>=3.7
+
+# To run the notebook
+jupyterlab>=4.0
