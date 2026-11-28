@@ -5,7 +5,11 @@
 **English:** A self-contained implementation of the TorchOptics Figure 4 inverse-design pipeline in native PyTorch — three trainable phase-only masks, angular-spectrum propagation, complex autograd, a mode-overlap loss, and Adam. No domain-specific optics library is required.
 
 <p align="center">
-  <img src="assets/zero-phase.png" width="760" alt="Input, target and zero-phase output intensity">
+  <img src="assets/optimized-output.png" width="760" alt="Input, target and optimized output intensity">
+</p>
+
+<p align="center">
+  <img src="assets/phase-masks.png" width="760" alt="Learned phase masks">
 </p>
 
 <p align="center">
@@ -61,9 +65,9 @@ notebook 是自包含的，不需要额外的数据文件或本地模块，CPU �
 
 ## 结果
 
-训练前（zero phase）输出只是一团弥散光斑；经过 100 次 Adam 迭代，`1 - η` 从 **0.958** 降到 **0.011**，最终 `η ≈ 0.989`（CPU，约 4 秒）。
+训练前（[zero phase 输出](assets/zero-phase.png)）只是一团弥散光斑；经过 100 次 Adam 迭代，输出与目标四束基本重合，`1 - η` 从 **0.958** 降到 **0.011**，最终 `η ≈ 0.989`（CPU，约 4 秒）。
 
-上图：输入、目标与 zero-phase 输出的强度分布；下图：优化曲线。
+从上到下：输入 / 目标 / 优化后输出的强度分布；三块相位调制器学到的相位分布；优化曲线。
 
 ## 仓库结构
 
@@ -72,6 +76,8 @@ notebook 是自包含的，不需要额外的数据文件或本地模块，CPU �
 ├── notebooks/
 │   └── pytorch-inverse-design.ipynb
 ├── assets/
+│   ├── optimized-output.png
+│   ├── phase-masks.png
 │   ├── zero-phase.png
 │   └── optimization-curve.png
 ├── requirements.txt
